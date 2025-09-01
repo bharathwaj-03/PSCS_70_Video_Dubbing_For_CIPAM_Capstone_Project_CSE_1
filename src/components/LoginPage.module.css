@@ -1,0 +1,551 @@
+/* Container */
+.container {
+  height: 100vh;
+  background: linear-gradient(to bottom right, #111827, #0f172a, #1f2937);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animated Background */
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.bgCircle1 {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  width: 12rem;
+  height: 12rem;
+  background-color: rgba(16, 185, 129, 0.1);
+  border-radius: 50%;
+  filter: blur(32px);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.bgCircle2 {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  width: 16rem;
+  height: 16rem;
+  background-color: rgba(6, 182, 212, 0.1);
+  border-radius: 50%;
+  filter: blur(32px);
+  animation: pulse 4s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.bgCircle3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14rem;
+  height: 14rem;
+  background-color: rgba(20, 184, 166, 0.05);
+  border-radius: 50%;
+  filter: blur(32px);
+  animation: pulse 4s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Content Wrapper */
+.contentWrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 24rem;
+  padding: 1rem;
+}
+
+.formContainer {
+  width: 100%;
+}
+
+/* Floating Back Button - Simplified */
+.floatingBackButton {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgba(16, 185, 129, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  z-index: 50;
+}
+
+.floatingBackButton:hover {
+  background: rgba(16, 185, 129, 1);
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+.floatingButtonInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floatingButtonIcon {
+  width: 1rem;
+  height: 1rem;
+  color: white;
+}
+
+.floatingButtonText {
+  display: none;
+}
+
+.floatingButtonRipple {
+  display: none;
+}
+
+/* Login Card */
+.loginCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Logo */
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.logoIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(to bottom right, #10b981, #14b8a6, #06b6d4);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.5rem;
+  box-shadow: 0 8px 12px -3px rgba(0, 0, 0, 0.1);
+}
+
+.logoIconSvg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: white;
+}
+
+.logoText {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #ffffff, #d1d5db);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Title Section */
+.titleSection {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+/* Demo Credentials */
+.demoCredentials {
+  background: linear-gradient(to right, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+
+.demoHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.demoPulse {
+  width: 0.375rem;
+  height: 0.375rem;
+  background-color: #34d399;
+  border-radius: 50%;
+  margin-right: 0.375rem;
+  animation: pulse 2s infinite;
+}
+
+.demoTitle {
+  color: #34d399;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.demoContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.demoEmail,
+.demoPassword {
+  color: #a7f3d0;
+  font-size: 0.75rem;
+  font-family: monospace;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+.inputGroup {
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  color: #9ca3af;
+  transition: color 0.3s;
+}
+
+.inputGroupFocus:focus-within .inputIcon {
+  color: #34d399;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  color: white;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(52, 211, 153, 0.5);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+}
+
+.inputWithButton {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 2.5rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  color: white;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+}
+
+.inputWithButton::placeholder {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.inputWithButton:focus {
+  outline: none;
+  border-color: rgba(52, 211, 153, 0.5);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  transition: color 0.3s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.passwordToggle:hover {
+  color: #d1d5db;
+}
+
+.eyeIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Error Message */
+.errorContainer {
+  background: linear-gradient(to right, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+
+.errorText {
+  color: #fca5a5;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Submit Button */
+.submitButton {
+  width: 100%;
+  background: linear-gradient(to right, #059669, #0d9488, #0891b2);
+  color: white;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  transform: scale(1);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+  border: none;
+  cursor: pointer;
+}
+
+.submitButton:hover {
+  background: linear-gradient(to right, #047857, #0f766e, #0e7490);
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.25);
+}
+
+.submitButton:active {
+  transform: scale(0.98);
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.dividerLine {
+  flex: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dividerText {
+  padding: 0 0.75rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dividerLabel {
+  color: #9ca3af;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Sign Up Section */
+.signupSection {
+  text-align: center;
+}
+
+.signupText {
+  color: #9ca3af;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.signupButton {
+  width: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  background-color: transparent;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+  transform: scale(1);
+  cursor: pointer;
+}
+
+.signupButton:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: scale(1.02);
+}
+
+/* Trust Indicators */
+.trustIndicators {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.trustGrid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #6b7280;
+  font-size: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+}
+
+.trustPulse1,
+.trustPulse2,
+.trustPulse3 {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  margin-right: 0.375rem;
+  animation: pulse 2s infinite;
+}
+
+.trustPulse1 {
+  background-color: #34d399;
+}
+
+.trustPulse2 {
+  background-color: #22d3ee;
+  animation-delay: 0.5s;
+}
+
+.trustPulse3 {
+  background-color: #a78bfa;
+  animation-delay: 1s;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .container {
+    padding: 0.75rem;
+  }
+  
+  .loginCard {
+    padding: 1.25rem;
+  }
+  
+  .title {
+    font-size: 1.25rem;
+  }
+  
+  .subtitle {
+    font-size: 0.8rem;
+  }
+  
+  .trustGrid {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .floatingBackButton {
+    top: 1rem;
+    left: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  
+  .floatingButtonIcon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .bgCircle1 {
+    width: 8rem;
+    height: 8rem;
+    top: 1rem;
+    left: 1rem;
+  }
+  
+  .bgCircle2 {
+    width: 10rem;
+    height: 10rem;
+    bottom: 1rem;
+    right: 1rem;
+  }
+  
+  .bgCircle3 {
+    width: 9rem;
+    height: 9rem;
+  }
+  
+  .logoIcon {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .logoIconSvg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .logoText {
+    font-size: 1.25rem;
+  }
+  
+  .contentWrapper {
+    max-width: 20rem;
+  }
+}
