@@ -1,0 +1,1204 @@
+
+/* Container */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #111827, #0f172a, #1f2937);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.backgroundOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bgCircle1 {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 20rem;
+  height: 20rem;
+  background-color: rgba(16, 185, 129, 0.08);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.bgCircle2 {
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  width: 25rem;
+  height: 25rem;
+  background-color: rgba(6, 182, 212, 0.08);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: pulse 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.bgCircle3 {
+  position: absolute;
+  top: 30%;
+  right: 15%;
+  width: 18rem;
+  height: 18rem;
+  background-color: rgba(20, 184, 166, 0.05);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: pulse 6s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #ffffff, #d1d5db, #10b981);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+/* Stats Grid - Compact Horizontal Layout */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.statCard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.statCard1:hover {
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+}
+
+.statCard2:hover {
+  box-shadow: 0 20px 40px rgba(245, 158, 11, 0.2);
+}
+
+.statCard3:hover {
+  box-shadow: 0 20px 40px rgba(34, 197, 94, 0.2);
+}
+
+.statCard4:hover {
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+}
+
+.statCardInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  justify-content: center;
+}
+
+.statIconContainer {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard1 .statIconContainer {
+  background: linear-gradient(135deg, #10b981, #14b8a6);
+}
+
+.statCard2 .statIconContainer {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.statCard3 .statIconContainer {
+  background: linear-gradient(135deg, #22c55e, #10b981);
+}
+
+.statCard4 .statIconContainer {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+}
+
+.statIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: white;
+  z-index: 2;
+}
+
+.statContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.statLabel {
+  color: #9ca3af;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.statCardGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.statCard:hover .statCardGlow {
+  opacity: 1;
+}
+
+/* Videos Section */
+.videosSection {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.sectionHeader {
+  position: relative;
+  padding: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(6, 182, 212, 0.05));
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+.sectionTitleGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+  border-radius: 1.5rem 1.5rem 0 0;
+  opacity: 0.5;
+}
+
+/* Videos Grid */
+.videosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.videoCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+.videoCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Video Thumbnail */
+.videoThumbnailContainer {
+  position: relative;
+  overflow: hidden;
+}
+
+.videoThumbnail {
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.videoCard:hover .videoThumbnail {
+  transform: scale(1.05);
+}
+
+.videoDuration {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.durationIcon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.videoStatus {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.statusCompleted {
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+}
+
+.statusProcessing {
+  background: rgba(245, 158, 11, 0.9);
+  color: white;
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.videoCard:hover .videoOverlay {
+  opacity: 1;
+}
+
+.playIcon {
+  width: 3rem;
+  height: 3rem;
+  color: white;
+  background: rgba(16, 185, 129, 0.9);
+  border-radius: 50%;
+  padding: 0.75rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Video Info */
+.videoInfo {
+  padding: 1.25rem;
+}
+
+.videoTitle {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.videoMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.languageInfo,
+.dateInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.languageIcon,
+.dateIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #10b981;
+}
+
+.languageText,
+.dateText {
+  color: #d1d5db;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Video Actions */
+.videoActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.playButton {
+  flex: 1;
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: white;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.playButton:hover {
+  background: linear-gradient(135deg, #047857, #0f766e);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.downloadButton,
+.previewButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d1d5db;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.downloadButton:hover,
+.previewButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.actionIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .content {
+    padding: 1.5rem;
+  }
+  
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    max-width: 800px;
+  }
+  
+  .statCard {
+    padding: 0.875rem;
+    min-height: 100px;
+  }
+  
+  .statValue {
+    font-size: 1.5rem;
+  }
+  
+  .videosGrid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 1rem;
+  }
+  
+  .header {
+    margin-bottom: 2rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+  
+  .statCard {
+    padding: 1rem;
+    min-height: 100px;
+  }
+  
+  .statValue {
+    font-size: 1.5rem;
+  }
+  
+  .statLabel {
+    font-size: 0.7rem;
+  }
+  
+  .videosGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .sectionHeader {
+    padding: 1.5rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 0.75rem;
+  }
+  
+  .header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+  }
+  
+  .subtitle {
+    font-size: 0.875rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+  }
+  
+  .statCard {
+    padding: 0.875rem;
+    min-height: 85px;
+  }
+  
+  .statIconContainer {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .statIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+  
+  .statValue {
+    font-size: 1.25rem;
+  }
+  
+  .statLabel {
+    font-size: 0.65rem;
+  }
+  
+  .videosGrid {
+    padding: 1rem;
+  }
+  
+  .videoInfo {
+    padding: 1rem;
+  }
+  
+  .videoTitle {
+    font-size: 0.875rem;
+  }
+  
+  .videoActions {
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  
+  .playButton {
+    width: 100%;
+  }
+  
+  .downloadButton,
+  .previewButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .bgCircle1 {
+    width: 12rem;
+    height: 12rem;
+  }
+  
+  .bgCircle2 {
+    width: 16rem;
+    height: 16rem;
+  }
+  
+  .bgCircle3 {
+    width: 10rem;
+    height: 10rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 400px;
+    gap: 0.5rem;
+  }
+  
+  .statCard {
+    padding: 0.75rem;
+    min-height: 75px;
+  }
+  
+  .statIconContainer {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.375rem;
+  }
+  
+  .statIcon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  
+  .statValue {
+    font-size: 1.125rem;
+  }
+  
+  .statLabel {
+    font-size: 0.6rem;
+  }
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.statCard1:hover {
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+}
+
+.statCard2:hover {
+  box-shadow: 0 20px 40px rgba(245, 158, 11, 0.2);
+}
+
+.statCard3:hover {
+  box-shadow: 0 20px 40px rgba(34, 197, 94, 0.2);
+}
+
+.statCard4:hover {
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+}
+
+.statCardInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  justify-content: center;
+}
+
+.statIconContainer {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard1 .statIconContainer {
+  background: linear-gradient(135deg, #10b981, #14b8a6);
+}
+
+.statCard2 .statIconContainer {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.statCard3 .statIconContainer {
+  background: linear-gradient(135deg, #22c55e, #10b981);
+}
+
+.statCard4 .statIconContainer {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+}
+
+.statIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: white;
+  z-index: 2;
+}
+
+.statContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.statLabel {
+  color: #9ca3af;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.statCardGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.statCard:hover .statCardGlow {
+  opacity: 1;
+}
+
+/* Videos Section */
+.videosSection {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.sectionHeader {
+  position: relative;
+  padding: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(6, 182, 212, 0.05));
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+.sectionTitleGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+  border-radius: 1.5rem 1.5rem 0 0;
+  opacity: 0.5;
+}
+
+/* Videos Grid */
+.videosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.videoCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+.videoCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Video Thumbnail */
+.videoThumbnailContainer {
+  position: relative;
+  overflow: hidden;
+}
+
+.videoThumbnail {
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.videoCard:hover .videoThumbnail {
+  transform: scale(1.05);
+}
+
+.videoDuration {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.durationIcon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.videoStatus {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.statusCompleted {
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+}
+
+.statusProcessing {
+  background: rgba(245, 158, 11, 0.9);
+  color: white;
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.videoCard:hover .videoOverlay {
+  opacity: 1;
+}
+
+.playIcon {
+  width: 3rem;
+  height: 3rem;
+  color: white;
+  background: rgba(16, 185, 129, 0.9);
+  border-radius: 50%;
+  padding: 0.75rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Video Info */
+.videoInfo {
+  padding: 1.25rem;
+}
+
+.videoTitle {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.videoMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.languageInfo,
+.dateInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.languageIcon,
+.dateIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #10b981;
+}
+
+.languageText,
+.dateText {
+  color: #d1d5db;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Video Actions */
+.videoActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.playButton {
+  flex: 1;
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: white;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.playButton:hover {
+  background: linear-gradient(135deg, #047857, #0f766e);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.downloadButton,
+.previewButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d1d5db;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.downloadButton:hover,
+.previewButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.actionIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .content {
+    padding: 1.5rem;
+  }
+  
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .videosGrid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 1rem;
+  }
+  
+  .header {
+    margin-bottom: 2rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  
+  .statCard {
+    padding: 1rem;
+    min-height: 100px;
+  }
+  
+  .statValue {
+    font-size: 1.5rem;
+  }
+  
+  .statLabel {
+    font-size: 0.7rem;
+  }
+  
+  .videosGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .sectionHeader {
+    padding: 1.5rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 0.75rem;
+  }
+  
+  .header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+  }
+  
+  .subtitle {
+    font-size: 0.875rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .statCard {
+    padding: 0.875rem;
+    min-height: 85px;
+  }
+  
+  .statIconContainer {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .statIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+  
+  .statValue {
+    font-size: 1.25rem;
+  }
+  
+  .statLabel {
+    font-size: 0.65rem;
+  }
+  
+  .videosGrid {
+    padding: 1rem;
+  }
+  
+  .videoInfo {
+    padding: 1rem;
+  }
+  
+  .videoTitle {
+    font-size: 0.875rem;
+  }
+  
+  .videoActions {
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  
+  .playButton {
+    width: 100%;
+  }
+  
+  .downloadButton,
+  .previewButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .bgCircle1 {
+    width: 12rem;
+    height: 12rem;
+  }
+  
+  .bgCircle2 {
+    width: 16rem;
+    height: 16rem;
+  }
+  
+  .bgCircle3 {
+    width: 10rem;
+    height: 10rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+  }
+  
+  .statCard {
+    padding: 0.75rem;
+    min-height: 75px;
+  }
+  
+  .statIconContainer {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.375rem;
+  }
+  
+  .statIcon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  
+  .statValue {
+    font-size: 1.125rem;
+  }
+  
+  .statLabel {
+    font-size: 0.6rem;
+  }
+}
