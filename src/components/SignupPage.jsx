@@ -1,8 +1,12 @@
+
+
 import { useState } from 'react';
 import { Eye, EyeOff, Languages, ArrowLeft, Mail, Lock, User, Check, Zap, Globe, Shield } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import styles from './SignupPage.module.css';
 
-const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
+const SignupPage = ({ onBackToLanding, switchToLogin }) => {
+  const { register } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -11,8 +15,9 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
     confirmPassword: ''
   });
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     
@@ -26,12 +31,15 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
       return;
     }
 
-    // Simulate successful signup
-    onSignup({
-      name: formData.name,
-      email: formData.email,
-      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face'
-    });
+    setIsLoading(true);
+    try {
+      await register(formData.name, formData.email, formData.password);
+      // Navigation will be handled by the main component
+    } catch (err) {
+      setError(err.response?.data?.message || 'Registration failed. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleInputChange = (e) => {
@@ -77,22 +85,20 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
 
           {/* Signup Card */}
           <div className={styles.signupCard}>
-            {/* Logo *
+            {/* Logo */}
             <div className={styles.logoContainer}>
               <div className={styles.logoIcon}>
                 <Languages className={styles.logoIconSvg} />
               </div>
-              <span className={styles.logoText}>
-                DubMaster
-              </span>
-            </div>*/}
+              <span className={styles.logoText}>DubMaster</span>
+            </div>
 
             <div className={styles.titleSection}>
               <h2 className={styles.title}>Create Account</h2>
               <p className={styles.subtitle}>Join thousands of content creators</p>
             </div>
 
-            {/* Benefits *
+            {/* Benefits */}
             <div className={styles.benefitsGrid}>
               <div className={styles.benefitItem}>
                 <Check className={styles.benefitIcon} />
@@ -110,12 +116,12 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                 <Check className={styles.benefitIcon} />
                 Fast Processing
               </div>
-            </div>*/}
+            </div>
 
             <form onSubmit={handleSubmit} className={styles.form}>
               {/* Name Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Full Name</label>*/}
+                <label className={styles.fieldLabel}>Full Name</label>
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <User className={styles.inputIcon} />
                   <input
@@ -132,7 +138,7 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
 
               {/* Email Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Email Address</label>*/}
+                <label className={styles.fieldLabel}>Email Address</label>
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <Mail className={styles.inputIcon} />
                   <input
@@ -149,7 +155,7 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
 
               {/* Password Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Password</label>*/}
+                <label className={styles.fieldLabel}>Password</label>
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <Lock className={styles.inputIcon} />
                   <input
@@ -169,7 +175,7 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                     {showPassword ? <EyeOff className={styles.eyeIcon} /> : <Eye className={styles.eyeIcon} />}
                   </button>
                 </div>
-                
+
                 {/* Password Strength Indicator */}
                 {formData.password && (
                   <div className={styles.passwordStrength}>
@@ -185,13 +191,13 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                       </span>
                     </div>
                     <div className={styles.strengthBars}>
-                      {[1, 2, 3, 4].map((level) => (
-                        <div
-                          key={level}
+                      {[1, 2, 3, 4].map(level => (
+                        <div 
+                          key={level} 
                           className={`${styles.strengthBar} ${
-                            level <= passwordStrength.strength 
-                              ? passwordStrength.color 
-                              : styles.strengthBarEmpty
+                            level <= passwordStrength.strength ? 
+                            passwordStrength.color : 
+                            styles.strengthBarEmpty
                           }`}
                         />
                       ))}
@@ -202,7 +208,7 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
 
               {/* Confirm Password Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Confirm Password</label>*/}
+                <label className={styles.fieldLabel}>Confirm Password</label>
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <Lock className={styles.inputIcon} />
                   <input
@@ -237,17 +243,17 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
               {/* Submit Button */}
               <button
                 type="submit"
+                disabled={isLoading}
                 className={styles.submitButton}
               >
-                Create Account
+                {isLoading ? 'Creating Account...' : 'Create Account'}
               </button>
             </form>
 
-            {/* Terms *
+            {/* Terms */}
             <p className={styles.termsText}>
               By creating an account, you agree to our{' '}
-              <span className={styles.termsLink}>Terms of Service</span>
-              {' '}and{' '}
+              <span className={styles.termsLink}>Terms of Service</span> and{' '}
               <span className={styles.termsLink}>Privacy Policy</span>
             </p>
 
@@ -272,9 +278,9 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
             </div>
           </div>
 
-          {/* Features Preview *
+          {/* Features Preview */}
           <div className={styles.featuresPreview}>
-            <h3 className={styles.featuresTitle}>What you'll get:</h3>
+            <h3 className={styles.featuresTitle}>What you'll get</h3>
             <div className={styles.featuresList}>
               <div className={styles.featureItem}>
                 <div className={`${styles.featureIconContainer} ${styles.featureIcon1}`}>
@@ -295,7 +301,7 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                 Professional quality output
               </div>
             </div>
-          </div>*/}
+          </div>
         </div>
       </div>
     </div>

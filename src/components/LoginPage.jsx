@@ -1,34 +1,30 @@
-
 import { useState } from 'react';
-import { Eye, EyeOff, Languages, ArrowLeft, Mail, Lock, Shield, Zap, Clock } from 'lucide-react';
+import { Eye, EyeOff, Languages, ArrowLeft, Mail, Lock } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import styles from './LoginPage.module.css';
 
-const LoginPage = ({ onLogin, onBackToLanding, switchToSignup }) => {
+const LoginPage = ({ onBackToLanding, switchToSignup }) => {
+  const { login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
     password: ''
   });
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  // Demo credentials
-  const demoCredentials = {
-    email: 'demo@dubmaster.com',
-    password: 'demo123'
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setIsLoading(true);
     
-    if (formData.email === demoCredentials.email && formData.password === demoCredentials.password) {
-      onLogin({
-        name: 'Demo User',
-        email: formData.email,
-        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face'
-      });
-    } else {
-      setError('Invalid credentials. Use demo@dubmaster.com / demo123');
+    try {
+      await login(formData.email, formData.password);
+      // Navigation will be handled by the main component
+    } catch (err) {
+      setError(err.response?.data?.message || 'Login failed. Please try again.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -39,9 +35,10 @@ const LoginPage = ({ onLogin, onBackToLanding, switchToSignup }) => {
     }));
   };
 
+  // Keep all your existing JSX structure, just update the form submission
   return (
     <div className={styles.container}>
-      {/* Animated Background Elements */}
+      {/* Keep all your existing background and styling */}
       <div className={styles.backgroundOverlay}>
         <div className={styles.bgCircle1}></div>
         <div className={styles.bgCircle2}></div>
@@ -50,7 +47,7 @@ const LoginPage = ({ onLogin, onBackToLanding, switchToSignup }) => {
 
       <div className={styles.contentWrapper}>
         <div className={styles.formContainer}>
-          {/* Floating Back to Home Button */}
+          {/* Keep your existing floating back button */}
           <div className={styles.floatingBackButton} onClick={onBackToLanding}>
             <div className={styles.floatingButtonInner}>
               <ArrowLeft className={styles.floatingButtonIcon} />
@@ -59,34 +56,11 @@ const LoginPage = ({ onLogin, onBackToLanding, switchToSignup }) => {
             <div className={styles.floatingButtonRipple}></div>
           </div>
 
-          {/* Login Card */}
           <div className={styles.loginCard}>
-            {/* Logo *
-            <div className={styles.logoContainer}>
-              <div className={styles.logoIcon}>
-                <Languages className={styles.logoIconSvg} />
-              </div>
-              <span className={styles.logoText}>
-                DubMaster
-              </span>
-            </div>*/}
-
             <div className={styles.titleSection}>
               <h2 className={styles.title}>Welcome Back</h2>
               <p className={styles.subtitle}>Sign in to continue dubbing your videos</p>
             </div>
-
-            {/* Demo Credentials Info *
-            <div className={styles.demoCredentials}>
-              <div className={styles.demoHeader}>
-                <div className={styles.demoPulse}></div>
-                <p className={styles.demoTitle}>Demo Credentials</p>
-              </div>
-              <div className={styles.demoContent}>
-                <p className={styles.demoEmail}>📧 demo@dubmaster.com</p>
-                <p className={styles.demoPassword}>🔑 demo123</p>
-              </div>
-            </div>*/}
 
             <form onSubmit={handleSubmit} className={styles.form}>
               {/* Email Field */}
@@ -140,13 +114,14 @@ const LoginPage = ({ onLogin, onBackToLanding, switchToSignup }) => {
               {/* Submit Button */}
               <button
                 type="submit"
+                disabled={isLoading}
                 className={styles.submitButton}
               >
-                Sign In
+                {isLoading ? 'Signing In...' : 'Sign In'}
               </button>
             </form>
 
-            {/* Divider */}
+            {/* Keep all your existing divider and signup section */}
             <div className={styles.divider}>
               <div className={styles.dividerLine}></div>
               <div className={styles.dividerText}>
@@ -155,7 +130,6 @@ const LoginPage = ({ onLogin, onBackToLanding, switchToSignup }) => {
               <div className={styles.dividerLine}></div>
             </div>
 
-            {/* Sign Up Link */}
             <div className={styles.signupSection}>
               <p className={styles.signupText}>Don't have an account?</p>
               <button
@@ -167,7 +141,7 @@ const LoginPage = ({ onLogin, onBackToLanding, switchToSignup }) => {
             </div>
           </div>
 
-          {/* Trust Indicators */}
+          {/* Keep your existing trust indicators */}
           <div className={styles.trustIndicators}>
             <div className={styles.trustGrid}>
               <div className={styles.trustItem}>
