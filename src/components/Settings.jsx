@@ -1,202 +1,10 @@
-/* components/Settings.js
-import { Save, User, Bell, Globe, Shield, CreditCard } from 'lucide-react';
-import { useState } from 'react';
 
-const Settings = ({ user }) => {
-  const [settings, setSettings] = useState({
-    defaultLanguage: 'hi',
-    notifications: {
-      email: true,
-      processing: true,
-      marketing: false
-    },
-    quality: 'high',
-    autoDownload: false
-  });
-
-  const languages = [
-    { code: 'hi', name: 'Hindi' },
-    { code: 'ta', name: 'Tamil' },
-    { code: 'te', name: 'Telugu' },
-    { code: 'kn', name: 'Kannada' },
-    { code: 'ml', name: 'Malayalam' },
-    { code: 'gu', name: 'Gujarati' },
-    { code: 'mr', name: 'Marathi' },
-    { code: 'bn', name: 'Bengali' },
-  ];
-
-  const handleSave = () => {
-    // Save settings logic here
-    alert('Settings saved successfully!');
-  };
-
-  return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold text-white mb-8">Settings</h1>
-      
-      <div className="max-w-4xl space-y-8">
-        {/* Profile Settings *
-        <div className="bg-slate-800 rounded-xl border border-gray-700 p-6">
-          <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-            <User className="w-6 h-6 mr-2" />
-            Profile Settings
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
-              <input
-                type="text"
-                defaultValue={user.name}
-                className="w-full py-3 px-4 bg-slate-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-              <input
-                type="email"
-                defaultValue={user.email}
-                className="w-full py-3 px-4 bg-slate-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Dubbing Preferences *
-        <div className="bg-slate-800 rounded-xl border border-gray-700 p-6">
-          <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-            <Globe className="w-6 h-6 mr-2" />
-            Dubbing Preferences
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Default Target Language</label>
-              <select
-                value={settings.defaultLanguage}
-                onChange={(e) => setSettings(prev => ({ ...prev, defaultLanguage: e.target.value }))}
-                className="w-full py-3 px-4 bg-slate-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              >
-                {languages.map(lang => (
-                  <option key={lang.code} value={lang.code}>{lang.name}</option>
-                ))}
-              </select>
-            </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Output Quality</label>
-              <select
-                value={settings.quality}
-                onChange={(e) => setSettings(prev => ({ ...prev, quality: e.target.value }))}
-                className="w-full py-3 px-4 bg-slate-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              >
-                <option value="standard">Standard (720p)</option>
-                <option value="high">High (1080p)</option>
-                <option value="ultra">Ultra (4K)</option>
-              </select>
-            </div>
-          </div>
-          
-          <div className="mt-6">
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={settings.autoDownload}
-                onChange={(e) => setSettings(prev => ({ ...prev, autoDownload: e.target.checked }))}
-                className="w-4 h-4 text-blue-600 bg-slate-700 border-gray-600 rounded focus:ring-blue-500"
-              />
-              <span className="ml-3 text-gray-300">Auto-download completed videos</span>
-            </label>
-          </div>
-        </div>
-
-        {/* Notifications *
-        <div className="bg-slate-800 rounded-xl border border-gray-700 p-6">
-          <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-            <Bell className="w-6 h-6 mr-2" />
-            Notification Preferences
-          </h2>
-          
-          <div className="space-y-4">
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={settings.notifications.email}
-                onChange={(e) => setSettings(prev => ({
-                  ...prev,
-                  notifications: { ...prev.notifications, email: e.target.checked }
-                }))}
-                className="w-4 h-4 text-blue-600 bg-slate-700 border-gray-600 rounded focus:ring-blue-500"
-              />
-              <span className="ml-3 text-gray-300">Email notifications</span>
-            </label>
-            
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={settings.notifications.processing}
-                onChange={(e) => setSettings(prev => ({
-                  ...prev,
-                  notifications: { ...prev.notifications, processing: e.target.checked }
-                }))}
-                className="w-4 h-4 text-blue-600 bg-slate-700 border-gray-600 rounded focus:ring-blue-500"
-              />
-              <span className="ml-3 text-gray-300">Processing status updates</span>
-            </label>
-            
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={settings.notifications.marketing}
-                onChange={(e) => setSettings(prev => ({
-                  ...prev,
-                  notifications: { ...prev.notifications, marketing: e.target.checked }
-                }))}
-                className="w-4 h-4 text-blue-600 bg-slate-700 border-gray-600 rounded focus:ring-blue-500"
-              />
-              <span className="ml-3 text-gray-300">Marketing and promotional emails</span>
-            </label>
-          </div>
-        </div>
-
-        {/* Security *
-        <div className="bg-slate-800 rounded-xl border border-gray-700 p-6">
-          <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-            <Shield className="w-6 h-6 mr-2" />
-            Security
-          </h2>
-          
-          <div className="space-y-4">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-medium transition-colors">
-              Change Password
-            </button>
-            <button className="bg-gray-600 hover:bg-gray-700 text-white py-3 px-6 rounded-lg font-medium transition-colors ml-4">
-              Enable 2FA
-            </button>
-          </div>
-        </div>
-
-        {/* Save Button *
-        <div className="flex justify-end">
-          <button
-            onClick={handleSave}
-            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-3 px-8 rounded-lg font-semibold transition-all transform hover:scale-105 flex items-center"
-          >
-            <Save className="w-5 h-5 mr-2" />
-            Save Changes
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default Settings;*/
 
 import { Save, User, Bell, Globe, Shield, CreditCard, Lock, Smartphone } from 'lucide-react';
 import { useState } from 'react';
 import styles from './Settings.module.css';
+import Sidebar from './Sidebar';
+import TopNavbar from './TopNavBar';
 
 const Settings = ({ user }) => {
   const [settings, setSettings] = useState({
@@ -209,6 +17,9 @@ const Settings = ({ user }) => {
     quality: 'high',
     autoDownload: false
   });
+
+   const [activeTab, setActiveTab] = useState('dashboard');
+const [isCollapsed, setIsCollapsed] = useState(false);
 
   const languages = [
     { code: 'hi', name: 'Hindi' },
@@ -229,6 +40,15 @@ const Settings = ({ user }) => {
   return (
     <div className={styles.container}>
       {/* Animated Background */}
+
+         <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        isCollapsed={isCollapsed}
+        setIsCollapsed={setIsCollapsed}
+      />
+      
+           <TopNavbar />
       <div className={styles.backgroundOverlay}>
         <div className={styles.bgCircle1}></div>
         <div className={styles.bgCircle2}></div>

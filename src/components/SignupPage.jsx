@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import { Eye, EyeOff, Languages, ArrowLeft, Mail, Lock, User, Check, Zap, Globe, Shield } from 'lucide-react';
+import { Eye, EyeOff, Languages, ArrowLeft, Mail, Lock, User, Check, Zap, Globe, Shield, Router } from 'lucide-react';
 import styles from './SignupPage.module.css';
+import { useRouter } from 'next/navigation';
+
+const API_BASE_URL = 'http://localhost:5000/api';
 
 const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -11,8 +14,10 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
     confirmPassword: ''
   });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     
@@ -26,12 +31,39 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
       return;
     }
 
-    // Simulate successful signup
-    onSignup({
-      name: formData.name,
-      email: formData.email,
-      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face'
-    });
+    setLoading(true);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password
+        })
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        // Store token in localStorage
+        localStorage.setItem('token', result.token);
+        localStorage.setItem('user', JSON.stringify(result.user));
+        
+        router.push("/dashboard");
+        // onSignup(result.user);
+      } else {
+        setError(result.message || 'Signup failed');
+      }
+    } catch (err) {
+      console.error('Signup error:', err);
+      setError('Network error. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleInputChange = (e) => {
@@ -77,45 +109,14 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
 
           {/* Signup Card */}
           <div className={styles.signupCard}>
-            {/* Logo *
-            <div className={styles.logoContainer}>
-              <div className={styles.logoIcon}>
-                <Languages className={styles.logoIconSvg} />
-              </div>
-              <span className={styles.logoText}>
-                DubMaster
-              </span>
-            </div>*/}
-
             <div className={styles.titleSection}>
               <h2 className={styles.title}>Create Account</h2>
               <p className={styles.subtitle}>Join thousands of content creators</p>
             </div>
 
-            {/* Benefits *
-            <div className={styles.benefitsGrid}>
-              <div className={styles.benefitItem}>
-                <Check className={styles.benefitIcon} />
-                Free to start
-              </div>
-              <div className={styles.benefitItem}>
-                <Check className={styles.benefitIcon} />
-                10+ Languages
-              </div>
-              <div className={styles.benefitItem}>
-                <Check className={styles.benefitIcon} />
-                AI-Powered
-              </div>
-              <div className={styles.benefitItem}>
-                <Check className={styles.benefitIcon} />
-                Fast Processing
-              </div>
-            </div>*/}
-
-            <form onSubmit={handleSubmit} className={styles.form}>
+            <div className={styles.form}>
               {/* Name Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Full Name</label>*/}
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <User className={styles.inputIcon} />
                   <input
@@ -126,13 +127,13 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                     className={styles.input}
                     placeholder="Enter your full name"
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>
 
               {/* Email Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Email Address</label>*/}
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <Mail className={styles.inputIcon} />
                   <input
@@ -143,13 +144,13 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                     className={styles.input}
                     placeholder="Enter your email address"
                     required
+                    disabled={loading}
                   />
                 </div>
               </div>
 
               {/* Password Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Password</label>*/}
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <Lock className={styles.inputIcon} />
                   <input
@@ -160,11 +161,13 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                     className={styles.inputWithButton}
                     placeholder="Create a secure password"
                     required
+                    disabled={loading}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className={styles.passwordToggle}
+                    disabled={loading}
                   >
                     {showPassword ? <EyeOff className={styles.eyeIcon} /> : <Eye className={styles.eyeIcon} />}
                   </button>
@@ -202,7 +205,6 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
 
               {/* Confirm Password Field */}
               <div className={styles.fieldContainer}>
-                {/*<label className={styles.fieldLabel}>Confirm Password</label>*/}
                 <div className={`${styles.inputGroup} ${styles.inputGroupFocus}`}>
                   <Lock className={styles.inputIcon} />
                   <input
@@ -213,6 +215,7 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
                     className={styles.inputWithButton}
                     placeholder="Confirm your password"
                     required
+                    disabled={loading}
                   />
                   {/* Password Match Indicator */}
                   {formData.confirmPassword && (
@@ -236,20 +239,13 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
 
               {/* Submit Button */}
               <button
-                type="submit"
+                onClick={handleSubmit}
                 className={styles.submitButton}
+                disabled={loading}
               >
-                Create Account
+                {loading ? 'Creating Account...' : 'Create Account'}
               </button>
-            </form>
-
-            {/* Terms *
-            <p className={styles.termsText}>
-              By creating an account, you agree to our{' '}
-              <span className={styles.termsLink}>Terms of Service</span>
-              {' '}and{' '}
-              <span className={styles.termsLink}>Privacy Policy</span>
-            </p>
+            </div>
 
             {/* Divider */}
             <div className={styles.divider}>
@@ -266,36 +262,12 @@ const SignupPage = ({ onSignup, onBackToLanding, switchToLogin }) => {
               <button
                 onClick={switchToLogin}
                 className={styles.loginButton}
+                disabled={loading}
               >
                 Sign In Instead
               </button>
             </div>
           </div>
-
-          {/* Features Preview *
-          <div className={styles.featuresPreview}>
-            <h3 className={styles.featuresTitle}>What you'll get:</h3>
-            <div className={styles.featuresList}>
-              <div className={styles.featureItem}>
-                <div className={`${styles.featureIconContainer} ${styles.featureIcon1}`}>
-                  <Languages className={styles.featureIconSvg} />
-                </div>
-                Dub videos in 10+ Indian languages
-              </div>
-              <div className={styles.featureItem}>
-                <div className={`${styles.featureIconContainer} ${styles.featureIcon2}`}>
-                  <Zap className={styles.featureIconSvg} />
-                </div>
-                AI-powered voice synthesis
-              </div>
-              <div className={styles.featureItem}>
-                <div className={`${styles.featureIconContainer} ${styles.featureIcon3}`}>
-                  <Shield className={styles.featureIconSvg} />
-                </div>
-                Professional quality output
-              </div>
-            </div>
-          </div>*/}
         </div>
       </div>
     </div>

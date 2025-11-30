@@ -1,221 +1,11 @@
-/* components/DubbingEngine.js
-import { useState, useRef } from 'react';
-import { Upload, Play, Download, Languages as LangIcon, FileVideo, X, CheckCircle } from 'lucide-react';
-
-const DubbingEngine = () => {
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [selectedLanguage, setSelectedLanguage] = useState('');
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [isCompleted, setIsCompleted] = useState(false);
-  const fileInputRef = useRef(null);
-
-  const languages = [
-    { code: 'hi', name: 'Hindi', flag: '🇮🇳' },
-    { code: 'ta', name: 'Tamil', flag: '🇮🇳' },
-    { code: 'te', name: 'Telugu', flag: '🇮🇳' },
-    { code: 'kn', name: 'Kannada', flag: '🇮🇳' },
-    { code: 'ml', name: 'Malayalam', flag: '🇮🇳' },
-    { code: 'gu', name: 'Gujarati', flag: '🇮🇳' },
-    { code: 'mr', name: 'Marathi', flag: '🇮🇳' },
-    { code: 'bn', name: 'Bengali', flag: '🇮🇳' },
-  ];
-
-  const handleFileSelect = (event) => {
-    const file = event.target.files[0];
-    if (file && file.type.startsWith('video/')) {
-      setSelectedFile(file);
-      setIsCompleted(false);
-    }
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    if (file && file.type.startsWith('video/')) {
-      setSelectedFile(file);
-      setIsCompleted(false);
-    }
-  };
-
-  const removeFile = () => {
-    setSelectedFile(null);
-    setIsCompleted(false);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
-
-  const startDubbing = () => {
-    if (!selectedFile || !selectedLanguage) return;
-    
-    setIsProcessing(true);
-    setProgress(0);
-    
-    // Simulate processing
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setIsProcessing(false);
-          setIsCompleted(true);
-          return 100;
-        }
-        return prev + Math.random() * 15;
-      });
-    }, 500);
-  };
-
-  const formatFileSize = (bytes) => {
-    if (bytes === 0) return '0 Bytes';
-    const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  };
-
-  return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold text-white mb-8">Dubbing Engine</h1>
-      
-      <div className="max-w-4xl mx-auto">
-        {/* Upload Section *
-        <div className="bg-slate-800 rounded-xl border border-gray-700 p-8 mb-8">
-          <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-            <Upload className="w-6 h-6 mr-2" />
-            Upload Your Video
-          </h2>
-          
-          {!selectedFile ? (
-            <div
-              onDragOver={handleDragOver}
-              onDrop={handleDrop}
-              className="border-2 border-dashed border-gray-600 rounded-lg p-12 text-center hover:border-gray-500 transition-colors cursor-pointer"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <FileVideo className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-white mb-2">Drop your video here</h3>
-              <p className="text-gray-400 mb-4">or click to browse files</p>
-              <p className="text-sm text-gray-500">Supports MP4, MOV, AVI (Max 500MB)</p>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="video/*"
-                onChange={handleFileSelect}
-                className="hidden"
-              />
-            </div>
-          ) : (
-            <div className="bg-slate-700 rounded-lg p-6 border border-gray-600">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <FileVideo className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-white font-medium">{selectedFile.name}</h4>
-                    <p className="text-gray-400 text-sm">{formatFileSize(selectedFile.size)}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={removeFile}
-                  className="text-gray-400 hover:text-red-400 transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Language Selection *
-        <div className="bg-slate-800 rounded-xl border border-gray-700 p-8 mb-8">
-          <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-            <LangIcon className="w-6 h-6 mr-2" />
-            Select Target Language
-          </h2>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                onClick={() => setSelectedLanguage(lang.code)}
-                className={`p-4 rounded-lg border transition-all ${
-                  selectedLanguage === lang.code
-                    ? 'border-blue-500 bg-blue-600/20 text-blue-300'
-                    : 'border-gray-600 bg-slate-700 text-gray-300 hover:border-gray-500 hover:bg-slate-600'
-                }`}
-              >
-                <div className="text-2xl mb-2">{lang.flag}</div>
-                <div className="font-medium">{lang.name}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Process Button *
-        <div className="bg-slate-800 rounded-xl border border-gray-700 p-8 mb-8">
-          <div className="text-center">
-            {!isProcessing && !isCompleted && (
-              <button
-                onClick={startDubbing}
-                disabled={!selectedFile || !selectedLanguage}
-                className={`px-8 py-4 rounded-lg font-semibold text-lg transition-all ${
-                  selectedFile && selectedLanguage
-                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white transform hover:scale-105'
-                    : 'bg-gray-600 text-gray-400 cursor-not-allowed'
-                }`}
-              >
-                Start Dubbing Process
-              </button>
-            )}
-            
-            {isProcessing && (
-              <div className="space-y-4">
-                <div className="text-white font-medium">Processing your video...</div>
-                <div className="w-full bg-gray-700 rounded-full h-3">
-                  <div 
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 h-3 rounded-full transition-all duration-500"
-                    style={{ width: `${progress}%` }}
-                  ></div>
-                </div>
-                <div className="text-gray-400">{Math.round(progress)}% Complete</div>
-              </div>
-            )}
-            
-            {isCompleted && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-center text-green-400 text-xl font-semibold">
-                  <CheckCircle className="w-8 h-8 mr-2" />
-                  Dubbing Completed Successfully!
-                </div>
-                <div className="flex space-x-4 justify-center">
-                  <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
-                    <Play className="w-5 h-5 mr-2" />
-                    Preview
-                  </button>
-                  <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
-                    <Download className="w-5 h-5 mr-2" />
-                    Download
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default DubbingEngine;*/
-import { useState, useRef } from 'react';
-import { Upload, Play, Download, Languages, FileVideo, X, CheckCircle, Clock, Sparkles } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Upload, Play, Download, Languages, FileVideo, X, CheckCircle, Clock, Sparkles, AlertCircle } from 'lucide-react';
 import styles from './DubbingEngine.module.css';
+import Sidebar from './Sidebar';
+import TopNavbar from './TopNavBar';
+
+
+
 
 const DubbingEngine = () => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -223,7 +13,17 @@ const DubbingEngine = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [videoId, setVideoId] = useState(null);
+  const [processingStage, setProcessingStage] = useState('');
+  const [error, setError] = useState('');
+  const [dubbedVideoPath, setDubbedVideoPath] = useState('');
   const fileInputRef = useRef(null);
+  const pollingIntervalRef = useRef(null);
+    const [activeTab, setActiveTab] = useState('dashboard');
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  // API base URL - adjust this to match your backend
+  const API_BASE_URL = 'http://localhost:5000/api';
 
   const languages = [
     { code: 'hi', name: 'Hindi', flag: '🇮🇳' },
@@ -236,11 +36,110 @@ const DubbingEngine = () => {
     { code: 'bn', name: 'Bengali', flag: '🇮🇳' },
   ];
 
+  // Block navigation when processing
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      if (isProcessing) {
+        e.preventDefault();
+        e.returnValue = 'Dubbing process is ongoing. Are you sure you want to leave?';
+        return 'Dubbing process is ongoing. Are you sure you want to leave?';
+      }
+    };
+
+    const handlePopState = (e) => {
+      if (isProcessing) {
+        const confirmLeave = window.confirm('Dubbing process is ongoing. Are you sure you want to leave? The process will continue in the background.');
+        if (!confirmLeave) {
+          window.history.pushState(null, '', window.location.pathname);
+        }
+      }
+    };
+
+    // Add event listeners
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('popstate', handlePopState);
+
+    // Block all navigation links when processing
+    const blockNavigationLinks = () => {
+      const allLinks = document.querySelectorAll('a, button[onclick], [data-navigation]');
+      allLinks.forEach(link => {
+        if (isProcessing && !link.hasAttribute('data-dubbing-allowed')) {
+          link.style.pointerEvents = 'none';
+          link.style.opacity = '0.5';
+          link.style.position = 'relative';
+          
+          // Add tooltip
+          link.setAttribute('title', 'Dubbing process ongoing...');
+          
+          // Add overlay for better UX
+          if (!link.querySelector('.processing-overlay')) {
+            const overlay = document.createElement('div');
+            overlay.className = 'processing-overlay';
+            overlay.style.cssText = `
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: rgba(0, 0, 0, 0.1);
+              cursor: not-allowed;
+              z-index: 1000;
+            `;
+            link.appendChild(overlay);
+          }
+        } else if (!isProcessing) {
+          link.style.pointerEvents = '';
+          link.style.opacity = '';
+          link.removeAttribute('title');
+          
+          // Remove overlay
+          const overlay = link.querySelector('.processing-overlay');
+          if (overlay) {
+            overlay.remove();
+          }
+        }
+      });
+    };
+
+    blockNavigationLinks();
+
+    // Cleanup
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('popstate', handlePopState);
+      
+      // Restore all links
+      const allLinks = document.querySelectorAll('a, button[onclick], [data-navigation]');
+      allLinks.forEach(link => {
+        link.style.pointerEvents = '';
+        link.style.opacity = '';
+        link.removeAttribute('title');
+        const overlay = link.querySelector('.processing-overlay');
+        if (overlay) {
+          overlay.remove();
+        }
+      });
+    };
+  }, [isProcessing]);
+
+  // Cleanup polling on unmount
+  useEffect(() => {
+    return () => {
+      if (pollingIntervalRef.current) {
+        clearInterval(pollingIntervalRef.current);
+      }
+    };
+  }, []);
+
   const handleFileSelect = (event) => {
     const file = event.target.files[0];
     if (file && file.type.startsWith('video/')) {
       setSelectedFile(file);
       setIsCompleted(false);
+      setError('');
+      setVideoId(null);
+      setProgress(0);
+      setProcessingStage('');
     }
   };
 
@@ -254,35 +153,132 @@ const DubbingEngine = () => {
     if (file && file.type.startsWith('video/')) {
       setSelectedFile(file);
       setIsCompleted(false);
+      setError('');
+      setVideoId(null);
+      setProgress(0);
+      setProcessingStage('');
     }
   };
 
   const removeFile = () => {
     setSelectedFile(null);
     setIsCompleted(false);
+    setError('');
+    setVideoId(null);
+    setProgress(0);
+    setProcessingStage('');
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
+    // Clear any existing polling
+    if (pollingIntervalRef.current) {
+      clearInterval(pollingIntervalRef.current);
+      pollingIntervalRef.current = null;
+    }
   };
 
-  const startDubbing = () => {
+  const uploadVideo = async () => {
     if (!selectedFile || !selectedLanguage) return;
-    
-    setIsProcessing(true);
-    setProgress(0);
-    
-    // Simulate processing
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setIsProcessing(false);
-          setIsCompleted(true);
-          return 100;
-        }
-        return prev + Math.random() * 15;
+
+    const formData = new FormData();
+    formData.append('video', selectedFile);
+    formData.append('targetLanguage', selectedLanguage);
+    formData.append('targetLanguageName', getSelectedLanguageName());
+
+    try {
+      setIsProcessing(true);
+      setError('');
+      setProgress(0);
+      setProcessingStage('Uploading video...');
+
+      const response = await fetch(`${API_BASE_URL}/videos/upload`, {
+        method: 'POST',
+        body: formData,
       });
-    }, 500);
+
+      const result = await response.json();
+
+      if (result.success) {
+        setVideoId(result.videoId);
+        setProcessingStage('Video uploaded, starting processing...');
+        startPollingStatus(result.videoId);
+      } else {
+        throw new Error(result.message || 'Upload failed');
+      }
+    } catch (err) {
+      setError(`Upload failed: ${err.message}`);
+      setIsProcessing(false);
+      setProgress(0);
+      setProcessingStage('');
+    }
+  };
+
+  const startPollingStatus = (videoId) => {
+    // Clear any existing polling
+    if (pollingIntervalRef.current) {
+      clearInterval(pollingIntervalRef.current);
+    }
+
+    // Start polling every 2 seconds
+    pollingIntervalRef.current = setInterval(async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/videos/${videoId}/status`);
+        const result = await response.json();
+
+        if (result.success) {
+          const video = result.data;
+          setProgress(video.progress || 0);
+          setProcessingStage(video.processingStage || '');
+
+          if (video.status === 'completed') {
+            setIsCompleted(true);
+            setIsProcessing(false);
+            setDubbedVideoPath(video.dubbedVideoPath);
+            clearInterval(pollingIntervalRef.current);
+            pollingIntervalRef.current = null;
+          } else if (video.status === 'failed') {
+            setError(video.errorMessage || 'Processing failed');
+            setIsProcessing(false);
+            clearInterval(pollingIntervalRef.current);
+            pollingIntervalRef.current = null;
+          }
+        }
+      } catch (err) {
+        console.error('Error polling status:', err);
+        // Don't stop polling for network errors, just log them
+      }
+    }, 2000);
+  };
+
+  const downloadVideo = async () => {
+    if (!videoId) return;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/videos/${videoId}/download`);
+      if (response.ok) {
+        // Create blob and download
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dubbed_${selectedFile.name}`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+      } else {
+        throw new Error('Download failed');
+      }
+    } catch (err) {
+      setError(`Download failed: ${err.message}`);
+    }
+  };
+
+  const previewVideo = () => {
+    if (!dubbedVideoPath) return;
+    
+    // Open the video in a new tab for preview
+    window.open(`http://localhost:5000/${dubbedVideoPath.replace(/\\/g, '/')}`, '_blank');
   };
 
   const formatFileSize = (bytes) => {
@@ -300,6 +296,18 @@ const DubbingEngine = () => {
 
   return (
     <div className={styles.container}>
+      {/* Processing Notification Banner */}
+
+          <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        isCollapsed={isCollapsed}
+        setIsCollapsed={setIsCollapsed}
+      />
+      
+           <TopNavbar />
+   
+
       {/* Animated Background */}
       <div className={styles.backgroundOverlay}>
         <div className={styles.bgCircle1}></div>
@@ -307,7 +315,7 @@ const DubbingEngine = () => {
         <div className={styles.bgCircle3}></div>
       </div>
 
-      <div className={styles.content}>
+      <div className={styles.content} style={{ marginTop: isProcessing ? '50px' : '0' }}>
         {/* Header */}
         <div className={styles.header}>
           <h1 className={styles.title}>
@@ -318,6 +326,14 @@ const DubbingEngine = () => {
             Transform your videos with intelligent voice dubbing in multiple languages
           </p>
         </div>
+
+        {/* Error Display */}
+        {error && (
+          <div className={styles.errorContainer}>
+            <AlertCircle className={styles.errorIcon} />
+            <span className={styles.errorText}>{error}</span>
+          </div>
+        )}
 
         {/* Upload Section */}
         <div className={styles.section}>
@@ -425,7 +441,7 @@ const DubbingEngine = () => {
           </div>
           
           <div className={styles.sectionContent}>
-            {!isProcessing && !isCompleted && (
+            {!isProcessing && !isCompleted && !error && (
               <div className={styles.processReady}>
                 {selectedFile && selectedLanguage && (
                   <div className={styles.processingSummary}>
@@ -442,7 +458,7 @@ const DubbingEngine = () => {
                 )}
                 
                 <button
-                  onClick={startDubbing}
+                  onClick={uploadVideo}
                   disabled={!selectedFile || !selectedLanguage}
                   className={`${styles.processButton} ${
                     selectedFile && selectedLanguage ? styles.processButtonEnabled : styles.processButtonDisabled
@@ -477,6 +493,7 @@ const DubbingEngine = () => {
                     </div>
                   </div>
                   <div className={styles.progressText}>{Math.round(progress)}% Complete</div>
+                  <div className={styles.progressStage}>{processingStage}</div>
                 </div>
                 
                 <div className={styles.processingSteps}>
@@ -505,11 +522,11 @@ const DubbingEngine = () => {
                 </div>
                 
                 <div className={styles.completedActions}>
-                  <button className={styles.previewButton}>
+                  <button onClick={previewVideo} className={styles.previewButton} data-dubbing-allowed>
                     <Play className={styles.actionIcon} />
                     Preview
                   </button>
-                  <button className={styles.downloadButton}>
+                  <button onClick={downloadVideo} className={styles.downloadButton} data-dubbing-allowed>
                     <Download className={styles.actionIcon} />
                     Download
                   </button>
@@ -525,8 +542,8 @@ const DubbingEngine = () => {
                     <span className={styles.statValue}>{getSelectedLanguageName()}</span>
                   </div>
                   <div className={styles.stat}>
-                    <span className={styles.statLabel}>Time</span>
-                    <span className={styles.statValue}>2m 34s</span>
+                    <span className={styles.statLabel}>Status</span>
+                    <span className={styles.statValue}>Complete</span>
                   </div>
                 </div>
               </div>

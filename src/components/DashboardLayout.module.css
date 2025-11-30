@@ -5,6 +5,10 @@
   background: linear-gradient(to bottom right, #111827, #0f172a, #1f2937);
   position: relative;
   overflow-x: hidden;
+  border-left:40px;
+  padding-left: 18rem; 
+  padding-top:4rem;
+  
 }
 
 /* Animated Background */
@@ -12,6 +16,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
+  
 }
 
 .bgCircle1 {
@@ -68,7 +73,7 @@
   position: relative;
   z-index: 10;
   padding: 2rem;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
@@ -98,12 +103,14 @@
 /* Stats Grid - Compact Horizontal Layout */
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   margin-bottom: 3rem;
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
+
+
 }
 
 .statCard {
@@ -248,6 +255,7 @@
   color: white;
   position: relative;
   z-index: 2;
+  padding:10px;
 }
 
 .sectionTitleGlow {
@@ -261,7 +269,7 @@
 /* Videos Grid */
 .videosGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.5rem;
   padding: 2rem;
 }
@@ -946,12 +954,16 @@
   height: 0.875rem;
   color: #10b981;
 }
+.h3{
+  padding:10px;
+}
 
 .languageText,
 .dateText {
   color: #d1d5db;
   font-size: 0.8rem;
   font-weight: 500;
+  padding:4px;
 }
 
 /* Video Actions */

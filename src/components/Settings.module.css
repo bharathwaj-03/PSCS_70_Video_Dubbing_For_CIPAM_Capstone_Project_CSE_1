@@ -4,6 +4,8 @@
   background: linear-gradient(to bottom right, #111827, #0f172a, #1f2937);
   position: relative;
   overflow-x: hidden;
+    padding-left: 15rem;
+  padding-top:4rem;
 }
 
 /* Animated Background */
